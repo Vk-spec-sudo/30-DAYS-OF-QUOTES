@@ -1,0 +1,927 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30 Days of Quotes</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .quote-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .quote-box {
+            position: relative;
+            min-height: 320px;
+            max-width: 900px;
+            margin: 30px auto 20px;
+            padding: 60px 35px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,.14);
+            border-radius: 25px;
+            background: rgba(255,255,255,.055);
+            box-shadow: 0 20px 60px rgba(0,0,0,.25);
+        }
+
+        #quote {
+            font-size: 40px;
+            line-height: 1.4;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .quote-mark {
+            position: absolute;
+            top: 8px;
+            left: 20px;
+            font-size: 90px;
+            opacity: .12;
+            pointer-events: none;
+        }
+
+        .day-label, #daysLeft, #momentLabel {
+            text-align: center;
+            opacity: .75;
+        }
+
+        .quote-actions, .theme-options, .navigation-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px auto;
+        }
+
+        .quote-action, .theme-button, .navigation-options button {
+            padding: 12px 17px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 10px;
+            background: rgba(255,255,255,.07);
+            color: inherit;
+            cursor: pointer;
+            font: inherit;
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .quote-action:hover, .theme-button:hover,
+        .navigation-options button:hover {
+            background: rgba(255,255,255,.16);
+            transform: translateY(-2px);
+        }
+
+        .quote-section {
+            margin: 28px auto;
+            padding: 24px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 18px;
+            background: rgba(255,255,255,.035);
+            text-align: center;
+        }
+
+        .top-controls {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 1000;
+        }
+
+        .control-button {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #202027;
+            color: white;
+            border: 1px solid rgba(255,255,255,.2);
+            cursor: pointer;
+        }
+
+        .calendar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 20px;
+        }
+
+        .calendar-day {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 8px;
+        }
+
+        .calendar-day.completed {
+            background: rgba(80,180,110,.2);
+            border-color: rgba(80,180,110,.5);
+        }
+
+        .calendar-day.current {
+            border: 2px solid white;
+        }
+
+        .progress-track {
+            max-width: 500px;
+            height: 8px;
+            margin: 15px auto;
+            border-radius: 20px;
+            background: rgba(255,255,255,.12);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #8ad8a0;
+            transition: width .3s ease;
+        }
+
+        #momentQuoteDisplay {
+            max-width: 650px;
+            margin: 20px auto 5px;
+            font-size: 23px;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .quote-minimized .quote-box {
+            min-height: 120px;
+            padding: 25px;
+        }
+
+        .quote-minimized #quote {
+            font-size: 23px;
+        }
+
+        @media(max-width:650px) {
+            #quote {
+                font-size: 28px;
+            }
+
+            .quote-box {
+                min-height: 250px;
+                padding: 45px 20px;
+            }
+
+            .quote-page {
+                padding: 60px 12px 25px;
+            }
+
+            .quote-section {
+                padding: 18px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container quote-page">
+
+    <div class="top-controls">
+        <button id="minimizeButton"
+            class="control-button"
+            type="button"
+            title="Minimize or expand quote"
+            aria-label="Minimize or expand quote">
+            ⛶
+        </button>
+    </div>
+
+    <h1>30 DAYS OF QUOTES</h1>
+
+    <h2 id="modeTitle">YOUR DAILY MOMENT OF INSPIRATION</h2>
+
+    <p id="dayLabel" class="day-label">DAILY QUOTE</p>
+
+    <div class="quote-box">
+        <span class="quote-mark">“</span>
+
+        <div>
+            <p id="quote">Loading quote...</p>
+
+            <div style="width:60px;height:2px;background:rgba(255,255,255,.3);margin:25px auto 12px;"></div>
+
+            <p id="author">30 DAYS OF QUOTES</p>
+        </div>
+    </div>
+
+    <p id="daysLeft"></p>
+
+    <!-- QUOTE ACTIONS -->
+
+    <div class="quote-actions">
+
+        <button id="saveButton" class="quote-action" type="button">
+            💾 SAVE
+        </button>
+
+        <button id="copyButton" class="quote-action" type="button">
+            📋 COPY
+        </button>
+
+        <button id="shareButton" class="quote-action" type="button">
+            📤 SHARE
+        </button>
+
+        <button id="randomButton" class="quote-action" type="button">
+            🎲 RANDOMIZE
+        </button>
+
+    </div>
+
+    <!-- MOMENT QUOTE -->
+
+    <section class="quote-section">
+
+        <h2>✨ MOMENT QUOTE</h2>
+
+        <p>Need a different quote for this moment?</p>
+
+        <button id="momentButton" class="quote-action" type="button">
+            ✨ GET MOMENT QUOTE
+        </button>
+
+        <p id="momentQuoteDisplay" hidden></p>
+
+        <p id="momentLabel"></p>
+
+    </section>
+
+    <!-- 30-DAY JOURNEY -->
+
+    <section id="journeySection" class="quote-section" hidden>
+
+        <h2>📅 YOUR 30-DAY JOURNEY</h2>
+
+        <p>JOURNEY DAY</p>
+
+        <h1 id="dayNumber">1</h1>
+
+        <p id="progressText">0/30 DAYS COMPLETED</p>
+
+        <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div id="calendar" class="calendar"></div>
+
+        <p id="journeyMessage">
+            One day at a time. Keep going!
+        </p>
+
+    </section>
+
+    <!-- START JOURNEY -->
+
+    <section id="noJourneySection" class="quote-section">
+
+        <h2>📅 START YOUR 30-DAY JOURNEY</h2>
+
+        <p>Make every day count with 30 days of inspiration.</p>
+
+        <button id="startJourneyButton"
+            class="quote-action"
+            type="button">
+            ✨ BEGIN YOUR JOURNEY
+        </button>
+
+    </section>
+
+    <!-- THEMES -->
+
+    <section class="quote-section">
+
+        <h2>🎨 THEMES</h2>
+
+        <div class="theme-options">
+
+            <button class="theme-button" data-theme="midnight" type="button">MIDNIGHT</button>
+            <button class="theme-button" data-theme="warm" type="button">WARM</button>
+            <button class="theme-button" data-theme="forest" type="button">FOREST</button>
+            <button class="theme-button" data-theme="aurora" type="button">AURORA</button>
+            <button class="theme-button" data-theme="sunset" type="button">SUNSET</button>
+            <button class="theme-button" data-theme="minimal" type="button">MINIMAL</button>
+            <button class="theme-button" data-theme="custom" type="button">🖼️ CUSTOM</button>
+
+        </div>
+
+    </section>
+
+    <!-- ACCOUNT NAVIGATION -->
+
+    <section class="quote-section">
+
+        <h2>YOUR ACCOUNT</h2>
+
+        <div class="navigation-options">
+
+            <button id="profileButton" type="button">👤 PROFILE</button>
+            <button id="settingsButton" type="button">⚙️ SETTINGS</button>
+            <button id="membershipButton" type="button">👑 MEMBERSHIP</button>
+            <button id="homeButton" type="button">← HOME</button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="./quotes-data.js"></script>
+
+<script>
+(function () {
+
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+
+    const validThemes = [
+        "midnight", "warm", "forest",
+        "aurora", "sunset", "minimal", "custom"
+    ];
+
+    let currentQuote = "";
+
+    // GET QUOTES
+
+    function getQuotes() {
+        try {
+            return quotes;
+        } catch (error) {
+            return [];
+        }
+    }
+
+    // DATE KEY
+
+    function dateKey(date = new Date()) {
+        return date.getFullYear() + "-" +
+            String(date.getMonth() + 1).padStart(2, "0") + "-" +
+            String(date.getDate()).padStart(2, "0");
+    }
+
+    // HASH
+
+    function hash(value) {
+        let result = 0;
+
+        for (let i = 0; i < value.length; i++) {
+            result = ((result << 5) - result) + value.charCodeAt(i);
+            result |= 0;
+        }
+
+        return Math.abs(result);
+    }
+
+    // CHECK JOURNEY
+
+    function hasJourney() {
+        const startValue = localStorage.getItem("startDate");
+
+        if (
+            localStorage.getItem("journeyActive") !== "true" ||
+            !startValue
+        ) {
+            return false;
+        }
+
+        return Number.isFinite(new Date(startValue).getTime());
+    }
+
+    // CALCULATE JOURNEY DAY
+
+    function journeyDay() {
+        const start = new Date(localStorage.getItem("startDate"));
+        const today = new Date();
+
+        start.setHours(0, 0, 0, 0);
+        today.setHours(0, 0, 0, 0);
+
+        return Math.max(
+            1,
+            Math.min(
+                30,
+                Math.floor((today - start) / 86400000) + 1
+            )
+        );
+    }
+
+    // GET COMPLETED DAYS
+
+    function getCompletedDays() {
+
+        const startValue = localStorage.getItem("startDate");
+
+        const progressStart = localStorage.getItem(
+            "journeyProgressStartDate"
+        );
+
+        if (progressStart !== startValue) {
+            localStorage.setItem(
+                "journeyProgressStartDate",
+                startValue
+            );
+
+            localStorage.setItem("journeyCompletedDays", "[]");
+
+            return [];
+        }
+
+        try {
+            const result = JSON.parse(
+                localStorage.getItem("journeyCompletedDays") || "[]"
+            );
+
+            if (!Array.isArray(result)) return [];
+
+            return [...new Set(
+                result.filter(day =>
+                    Number.isInteger(day) && day >= 1 && day <= 30
+                )
+            )];
+
+        } catch {
+            return [];
+        }
+    }
+
+    // SAVE COMPLETED DAYS
+
+    function saveCompletedDays(days) {
+        localStorage.setItem(
+            "journeyCompletedDays",
+            JSON.stringify([...new Set(days)])
+        );
+    }
+
+    // GET SAVED QUOTES
+
+    function getSavedQuotes() {
+        try {
+            const result = JSON.parse(
+                localStorage.getItem("savedQuotes") || "[]"
+            );
+
+            return Array.isArray(result) ? result : [];
+
+        } catch {
+            return [];
+        }
+    }
+
+    // DISPLAY QUOTE
+
+    function setQuote(value) {
+        currentQuote = value;
+
+        $("quote").textContent = value;
+
+        $("saveButton").textContent =
+            getSavedQuotes().includes(value)
+                ? "✓ SAVED"
+                : "💾 SAVE";
+    }
+
+    // CALENDAR
+
+    function renderCalendar(day, completedDays) {
+
+        const calendar = $("calendar");
+
+        calendar.replaceChildren();
+
+        for (let i = 1; i <= 30; i++) {
+
+            const cell = document.createElement("div");
+
+            cell.className = "calendar-day";
+
+            const completed = completedDays.includes(i);
+
+            cell.textContent = completed ? "✓" : i;
+
+            if (completed) {
+                cell.classList.add("completed");
+            }
+
+            if (i === day) {
+                cell.classList.add("current");
+            }
+
+            calendar.appendChild(cell);
+        }
+    }
+
+    // JOURNEY PROGRESS
+
+    function updateJourney(day) {
+
+        const completedDays = getCompletedDays();
+
+        const completedCount = completedDays.length;
+
+        const percentage = Math.round(completedCount / 30 * 100);
+
+        $("dayNumber").textContent = day;
+
+        $("progressText").textContent =
+            completedCount + "/30 DAYS COMPLETED (" + percentage + "%)";
+
+        $("progressFill").style.width = percentage + "%";
+
+        $("journeyMessage").textContent =
+            completedCount === 30
+                ? "🎉 Congratulations! You completed your 30-day journey!"
+                : completedCount + " days completed. Keep going!";
+
+        renderCalendar(day, completedDays);
+    }
+
+    // DISPLAY DAILY QUOTE
+
+    function displayQuote() {
+
+        const list = getQuotes();
+
+        if (!Array.isArray(list) || list.length === 0) {
+
+            $("quote").textContent =
+                "Quotes could not load. Check quotes-data.js.";
+
+            $("dayLabel").textContent = "QUOTE DATA NOT FOUND";
+
+            return;
+        }
+
+        if (hasJourney()) {
+
+            const day = journeyDay();
+
+            const startValue = localStorage.getItem("startDate");
+
+            const seed = startValue + "-DAY-" + day;
+
+            setQuote(list[hash(seed) % list.length]);
+
+            // DAY 30 COMPLETION FIX
+
+            let completedDays = getCompletedDays();
+
+            if (day === 30) {
+
+                completedDays = Array.from(
+                    { length: 30 },
+                    (_, index) => index + 1
+                );
+
+            } else if (!completedDays.includes(day)) {
+
+                completedDays.push(day);
+            }
+
+            saveCompletedDays(completedDays);
+
+            $("modeTitle").textContent = "YOUR 30-DAY JOURNEY";
+
+            $("dayLabel").textContent = "DAY " + day;
+
+            $("daysLeft").textContent =
+                day < 30
+                    ? (30 - day) + " DAYS REMAINING"
+                    : "30-DAY JOURNEY COMPLETE";
+
+            $("journeySection").hidden = false;
+
+            $("noJourneySection").hidden = true;
+
+            updateJourney(day);
+
+        } else {
+
+            setQuote(list[hash(dateKey()) % list.length]);
+
+            $("modeTitle").textContent =
+                "YOUR DAILY MOMENT OF INSPIRATION";
+
+            $("dayLabel").textContent = "DAILY QUOTE";
+
+            $("daysLeft").textContent =
+                "COME BACK TOMORROW FOR A NEW QUOTE";
+
+            $("journeySection").hidden = true;
+
+            $("noJourneySection").hidden = false;
+        }
+    }
+
+    // SAVE OR UNSAVE QUOTE
+
+    $("saveButton").addEventListener("click", function () {
+
+        const list = getSavedQuotes();
+
+        const index = list.indexOf(currentQuote);
+
+        if (index >= 0) {
+            list.splice(index, 1);
+        } else {
+            list.push(currentQuote);
+        }
+
+        localStorage.setItem("savedQuotes", JSON.stringify(list));
+
+        $("saveButton").textContent =
+            index >= 0 ? "💾 SAVE" : "✓ SAVED";
+    });
+
+    // COPY QUOTE
+
+    $("copyButton").addEventListener("click", async function () {
+
+        try {
+            await navigator.clipboard.writeText(currentQuote);
+
+            $("copyButton").textContent = "✓ COPIED";
+
+            setTimeout(function () {
+                $("copyButton").textContent = "📋 COPY";
+            }, 1500);
+
+        } catch {
+            prompt("Copy your quote:", currentQuote);
+        }
+    });
+
+    // SHARE QUOTE
+
+    $("shareButton").addEventListener("click", async function () {
+
+        const text =
+            "“" + currentQuote + "”\n\n— 30 Days of Quotes";
+
+        if (navigator.share) {
+
+            try {
+                await navigator.share({
+                    title: "30 Days of Quotes",
+                    text: text
+                });
+
+            } catch (error) {
+                if (error.name !== "AbortError") {
+                    alert("Sharing isn't available here.");
+                }
+            }
+
+        } else {
+
+            try {
+                await navigator.clipboard.writeText(text);
+                alert("Quote copied. You can now share it.");
+
+            } catch {
+                prompt("Copy this quote to share it:", text);
+            }
+        }
+    });
+
+    // PREMIUM RANDOMIZE
+
+    $("randomButton").addEventListener("click", function () {
+
+        if (localStorage.getItem("isPremium") !== "true") {
+            alert("👑 Randomize is a Premium feature.");
+            return;
+        }
+
+        const list = getQuotes();
+
+        const alternatives = list.filter(
+            quote => quote !== currentQuote
+        );
+
+        if (!alternatives.length) return;
+
+        const randomQuote =
+            alternatives[Math.floor(Math.random() * alternatives.length)];
+
+        setQuote(randomQuote);
+    });
+
+    // MOMENT QUOTE
+
+    $("momentButton").addEventListener("click", function () {
+
+        const key = "momentQuote-" + dateKey();
+
+        const existingMoment = localStorage.getItem(key);
+
+        if (existingMoment) {
+
+            if (existingMoment !== "true") {
+                $("momentQuoteDisplay").textContent =
+                    "“" + existingMoment + "”";
+
+                $("momentQuoteDisplay").hidden = false;
+            }
+
+            $("momentLabel").textContent =
+                "Your free Moment Quote has already been used today.";
+
+            return;
+        }
+
+        const list = getQuotes();
+
+        const alternatives = list.filter(
+            quote => quote !== currentQuote
+        );
+
+        const choices = alternatives.length ? alternatives : list;
+
+        if (!choices.length) return;
+
+        const momentQuote =
+            choices[Math.floor(Math.random() * choices.length)];
+
+        localStorage.setItem(key, momentQuote);
+
+        $("momentQuoteDisplay").textContent =
+            "“" + momentQuote + "”";
+
+        $("momentQuoteDisplay").hidden = false;
+
+        $("momentLabel").textContent =
+            "Moment Quote used. It resets tomorrow.";
+    });
+
+    // LOAD SAVED MOMENT QUOTE
+
+    function loadMomentQuote() {
+
+        const savedMoment = localStorage.getItem(
+            "momentQuote-" + dateKey()
+        );
+
+        if (savedMoment && savedMoment !== "true") {
+
+            $("momentQuoteDisplay").textContent =
+                "“" + savedMoment + "”";
+
+            $("momentQuoteDisplay").hidden = false;
+
+            $("momentLabel").textContent =
+                "Your free Moment Quote has already been used today.";
+
+        } else if (savedMoment === "true") {
+
+            $("momentLabel").textContent =
+                "Your free Moment Quote has already been used today.";
+        }
+    }
+
+    // MINIMIZE QUOTE
+
+    $("minimizeButton").addEventListener("click", function () {
+        document.body.classList.toggle("quote-minimized");
+    });
+
+    // START JOURNEY
+
+    $("startJourneyButton").addEventListener("click", function () {
+
+        if (!hasJourney()) {
+
+            const startValue = new Date().toISOString();
+
+            localStorage.setItem("startDate", startValue);
+
+            localStorage.setItem("journeyActive", "true");
+
+            localStorage.setItem(
+                "journeyProgressStartDate",
+                startValue
+            );
+
+            localStorage.setItem("journeyCompletedDays", "[]");
+        }
+
+        displayQuote();
+    });
+
+    // NAVIGATION
+
+    $("profileButton").addEventListener("click", function () {
+        window.location.href = "profile.html";
+    });
+
+    $("settingsButton").addEventListener("click", function () {
+        window.location.href = "settings.html";
+    });
+
+    $("membershipButton").addEventListener("click", function () {
+        window.location.href = "membership.html";
+    });
+
+    $("homeButton").addEventListener("click", function () {
+        window.location.href = "index.html";
+    });
+
+    // APPLY THEME
+
+    function applyTheme(theme, showMessage = false) {
+
+        if (!validThemes.includes(theme)) {
+            theme = "midnight";
+        }
+
+        if (theme === "custom") {
+
+            if (localStorage.getItem("isPremium") !== "true") {
+
+                if (showMessage) {
+                    alert("🖼️ Custom Image Themes are a Premium feature.");
+                }
+
+                return false;
+            }
+
+            const image = localStorage.getItem("customThemeImage");
+
+            if (!image) {
+
+                if (showMessage) {
+                    alert("Please upload your custom image in Settings first.");
+                    window.location.href = "settings.html";
+                }
+
+                return false;
+            }
+
+            document.body.style.backgroundImage =
+                "url(" + JSON.stringify(image) + ")";
+
+        } else {
+
+            document.body.style.backgroundImage = "";
+        }
+
+        document.body.classList.remove(
+            "theme-midnight",
+            "theme-warm",
+            "theme-forest",
+            "theme-aurora",
+            "theme-sunset",
+            "theme-minimal",
+            "theme-custom"
+        );
+
+        document.body.classList.add("theme-" + theme);
+
+        localStorage.setItem("theme", theme);
+
+        return true;
+    }
+
+    // THEME BUTTONS
+
+    document.querySelectorAll(".theme-button").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+            applyTheme(button.dataset.theme, true);
+        });
+
+    });
+
+    // LOAD SAVED THEME
+
+    const savedTheme = localStorage.getItem("theme") || "midnight";
+
+    if (!applyTheme(savedTheme)) {
+        applyTheme("midnight");
+    }
+
+    // INITIALIZE PAGE
+
+    displayQuote();
+
+    loadMomentQuote();
+
+})();
+</script>
+
+</body>
+</html>
+

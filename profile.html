@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Profile | 30 Days of Quotes</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            display: block;
+            min-height: 100vh;
+        }
+
+        .profile-container {
+            max-width: 850px;
+            width: 92%;
+            margin: 0 auto;
+            padding: 35px 0 60px;
+        }
+
+        .profile-card,
+        .profile-section {
+            margin: 25px 0;
+            padding: 28px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 18px;
+            background: rgba(255,255,255,.045);
+        }
+
+        .profile-icon {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        #membershipStatus {
+            opacity: .75;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .profile-stat {
+            padding: 25px 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 16px;
+            background: rgba(255,255,255,.045);
+        }
+
+        .stat-icon {
+            display: block;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .profile-stat strong {
+            display: block;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .profile-stat small {
+            opacity: .65;
+            letter-spacing: 1px;
+        }
+
+        .profile-action-button,
+        .membership-button {
+            display: inline-block;
+            margin: 8px 5px;
+            padding: 13px 20px;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 10px;
+            background: rgba(255,255,255,.08);
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .profile-action-button:hover,
+        .membership-button:hover {
+            background: rgba(255,255,255,.16);
+        }
+
+        .profile-subtitle {
+            opacity: .65;
+            text-align: center;
+        }
+
+        .journey-status {
+            margin-top: 12px;
+            opacity: .7;
+            font-size: 14px;
+        }
+
+        .progress-wrapper {
+            margin: 25px 0 10px;
+            text-align: left;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            opacity: .8;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(255,255,255,.12);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #c7a6ff;
+            border-radius: 20px;
+            transition: width .4s ease;
+        }
+
+        .profile-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .profile-links a {
+            color: inherit;
+            text-decoration: none;
+            opacity: .8;
+            padding: 8px;
+        }
+
+        .profile-links a:hover {
+            opacity: 1;
+            color: #c7a6ff;
+        }
+
+        @media(max-width:500px) {
+            .profile-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .profile-stat {
+                padding: 20px 8px;
+            }
+
+            .profile-card,
+            .profile-section {
+                padding: 22px 15px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container profile-container">
+
+    <h1>YOUR PROFILE</h1>
+
+    <p class="profile-subtitle">
+        YOUR 30 DAYS OF QUOTES JOURNEY
+    </p>
+
+    <!-- PROFILE CARD -->
+
+    <div class="profile-card">
+
+        <div class="profile-icon">👤</div>
+
+        <h2 id="profileName">QUOTE EXPLORER</h2>
+
+        <p id="membershipStatus">FREE MEMBER</p>
+
+        <p id="journeyStatus" class="journey-status">
+            You haven't started your journey yet.
+        </p>
+
+        <div class="progress-wrapper">
+
+            <div class="progress-label">
+                <span>Journey Progress</span>
+                <span id="progressText">0 / 30 days</span>
+            </div>
+
+            <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="Journey progress"
+                aria-valuemin="0"
+                aria-valuemax="30"
+                aria-valuenow="0"
+                id="progressTrack">
+
+                <div class="progress-fill" id="progressFill"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PROFILE STATS -->
+
+    <div class="profile-stats">
+
+        <div class="profile-stat">
+
+            <span class="stat-icon">📅</span>
+
+            <strong id="dayStat">0</strong>
+
+            <small>JOURNEY DAY</small>
+
+        </div>
+
+        <div class="profile-stat">
+
+            <span class="stat-icon">💾</span>
+
+            <strong id="savedStat">0</strong>
+
+            <small>SAVED QUOTES</small>
+
+        </div>
+
+    </div>
+
+    <!-- MEMBERSHIP -->
+
+    <div class="profile-section">
+
+        <h2>👑 MEMBERSHIP</h2>
+
+        <p id="membershipText">
+            You are currently using the Free plan.
+        </p>
+
+        <button
+            id="membershipButton"
+            class="membership-button"
+            type="button">
+
+            VIEW MEMBERSHIP
+
+        </button>
+
+    </div>
+
+    <!-- SETTINGS -->
+
+    <div class="profile-section">
+
+        <h2>⚙️ SETTINGS</h2>
+
+        <p>
+            Personalize your 30 Days of Quotes experience.
+        </p>
+
+        <button
+            id="settingsButton"
+            class="profile-action-button"
+            type="button">
+
+            OPEN SETTINGS
+
+        </button>
+
+    </div>
+
+    <!-- QUICK LINKS -->
+
+    <div class="profile-section">
+
+        <h2>EXPLORE</h2>
+
+        <p>Continue discovering meaningful quotes.</p>
+
+        <div class="profile-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="explore.html">Explore Quotes</a>
+
+            <a href="quotes.html">Daily Quote</a>
+
+        </div>
+
+    </div>
+
+    <button
+        id="backButton"
+        class="profile-action-button"
+        type="button">
+
+        ← BACK TO QUOTES
+
+    </button>
+
+</div>
+
+<script>
+
+(() => {
+
+    "use strict";
+
+    // MEMBERSHIP STATUS
+
+    const isPremium =
+        localStorage.getItem("isPremium") === "true";
+
+    const membershipStatus =
+        document.getElementById("membershipStatus");
+
+    const membershipText =
+        document.getElementById("membershipText");
+
+    if (isPremium) {
+
+        membershipStatus.textContent = "👑 PREMIUM MEMBER";
+
+        membershipText.textContent =
+            "Premium status is enabled in this browser.";
+
+    } else {
+
+        membershipStatus.textContent = "FREE MEMBER";
+
+        membershipText.textContent =
+            "You are currently using the Free plan.";
+
+    }
+
+    // JOURNEY DAY
+
+    function getJourneyDay() {
+
+        const journeyActive =
+            localStorage.getItem("journeyActive") === "true";
+
+        const startDate =
+            localStorage.getItem("startDate");
+
+        if (!journeyActive || !startDate) {
+            return 0;
+        }
+
+        const start = new Date(startDate);
+
+        if (Number.isNaN(start.getTime())) {
+            return 0;
+        }
+
+        const today = new Date();
+
+        start.setHours(0, 0, 0, 0);
+        today.setHours(0, 0, 0, 0);
+
+        const difference =
+            Math.floor((today - start) / 86400000);
+
+        return Math.max(1, Math.min(30, difference + 1));
+    }
+
+    const journeyDay = getJourneyDay();
+
+    document.getElementById("dayStat").textContent =
+        journeyDay;
+
+    // JOURNEY STATUS
+
+    const journeyStatus =
+        document.getElementById("journeyStatus");
+
+    if (journeyDay === 0) {
+
+        journeyStatus.textContent =
+            "You haven't started your journey yet.";
+
+    } else if (journeyDay === 30) {
+
+        journeyStatus.textContent =
+            "🎉 You have completed your 30-day journey!";
+
+    } else {
+
+        journeyStatus.textContent =
+            "You're on day " + journeyDay +
+            " of your 30-day journey. Keep going!";
+
+    }
+
+    // PROGRESS BAR
+
+    const progress =
+        Math.round((journeyDay / 30) * 100);
+
+    document.getElementById("progressFill").style.width =
+        progress + "%";
+
+    document.getElementById("progressText").textContent =
+        journeyDay + " / 30 days";
+
+    document.getElementById("progressTrack").setAttribute(
+        "aria-valuenow",
+        journeyDay
+    );
+
+    // SAVED QUOTES
+
+    function getSavedQuotes() {
+
+        try {
+
+            const saved = JSON.parse(
+                localStorage.getItem("savedQuotes") || "[]"
+            );
+
+            return Array.isArray(saved) ? saved : [];
+
+        } catch {
+            return [];
+        }
+    }
+
+    document.getElementById("savedStat").textContent =
+        getSavedQuotes().length;
+
+    // NAVIGATION
+
+    document.getElementById("membershipButton")
+        .addEventListener("click", () => {
+
+            window.location.href = "membership.html";
+
+        });
+
+    document.getElementById("settingsButton")
+        .addEventListener("click", () => {
+
+            window.location.href = "settings.html";
+
+        });
+
+    document.getElementById("backButton")
+        .addEventListener("click", () => {
+
+            window.location.href = "quotes.html";
+
+        });
+
+    // UPDATE WHEN RETURNING TO PROFILE
+
+    window.addEventListener("pageshow", () => {
+
+        document.getElementById("savedStat").textContent =
+            getSavedQuotes().length;
+
+    });
+
+})();
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Membership | 30 Days of Quotes</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            display: block;
+            min-height: 100vh;
+        }
+
+        .membership-page {
+            width: 92%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 65px 0;
+            text-align: center;
+        }
+
+        .membership-label {
+            font-size: 11px;
+            letter-spacing: 4px;
+            opacity: .5;
+            margin-bottom: 15px;
+        }
+
+        .membership-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 52px;
+            font-weight: normal;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .membership-subtitle {
+            margin: 18px auto 35px;
+            max-width: 550px;
+            font-size: 14px;
+            line-height: 1.8;
+            opacity: .65;
+        }
+
+        .current-membership {
+            display: inline-block;
+            margin-bottom: 40px;
+            padding: 11px 20px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 20px;
+            background: rgba(255,255,255,.05);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .plans {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .plan {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 35px 27px;
+            border-radius: 25px;
+
+            background: linear-gradient(
+                145deg,
+                rgba(255,255,255,.07),
+                rgba(255,255,255,.025)
+            );
+
+            border: 1px solid rgba(255,255,255,.1);
+            box-shadow: 0 25px 70px rgba(0,0,0,.25);
+            backdrop-filter: blur(20px);
+
+            transition: transform .3s ease, border-color .3s ease;
+        }
+
+        .plan:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255,255,255,.25);
+        }
+
+        .plan-name {
+            font-size: 11px;
+            letter-spacing: 3px;
+            opacity: .65;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 43px;
+            margin-bottom: 5px;
+        }
+
+        .price-period {
+            font-size: 11px;
+            letter-spacing: 1px;
+            opacity: .55;
+        }
+
+        .plan-description {
+            min-height: 45px;
+            margin: 25px 0;
+            font-size: 13px;
+            line-height: 1.7;
+            opacity: .7;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0;
+            text-align: left;
+            flex: 1;
+        }
+
+        .features li {
+            padding: 11px 0;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            font-size: 12px;
+            line-height: 1.5;
+            opacity: .85;
+        }
+
+        .features li::before {
+            content: "✓";
+            margin-right: 10px;
+            opacity: .75;
+        }
+
+        .plan-status {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,.15);
+            background: rgba(255,255,255,.07);
+            color: inherit;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .yearly {
+            border-color: rgba(255,255,255,.25);
+
+            background: linear-gradient(
+                145deg,
+                rgba(255,255,255,.11),
+                rgba(255,255,255,.035)
+            );
+        }
+
+        .best-value {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 7px 15px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.13);
+            border: 1px solid rgba(255,255,255,.2);
+            font-size: 9px;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .saving {
+            display: inline-block;
+            margin: 12px auto 0;
+            padding: 7px 12px;
+            border-radius: 8px;
+            background: rgba(255,255,255,.07);
+            font-size: 9px;
+            letter-spacing: 1px;
+            opacity: .8;
+        }
+
+        .payment-notice {
+            margin: 35px auto 0;
+            max-width: 550px;
+            font-size: 12px;
+            line-height: 1.8;
+            opacity: .6;
+        }
+
+        .back-button {
+            margin-top: 45px;
+            padding: 12px 20px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 10px;
+            color: inherit;
+            font-size: 10px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background .2s ease;
+        }
+
+        .back-button:hover {
+            background: rgba(255,255,255,.1);
+        }
+
+        @media (max-width: 850px) {
+            .plans {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+                margin: auto;
+                gap: 28px;
+            }
+
+            .membership-title {
+                font-size: 42px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .membership-page {
+                padding: 45px 0;
+            }
+
+            .membership-title {
+                font-size: 34px;
+            }
+
+            .plan {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<main class="membership-page">
+
+    <div class="membership-label">
+        MEMBERSHIP
+    </div>
+
+    <h1 class="membership-title">
+        Choose your journey.
+    </h1>
+
+    <p class="membership-subtitle">
+        Start for free or explore Premium.
+        Discover more quotes, themes and inspiration
+        with 30 Days of Quotes.
+    </p>
+
+    <div class="current-membership" id="currentMembership">
+        CURRENT PLAN: FREE
+    </div>
+
+    <section class="plans">
+
+        <!-- FREE PLAN -->
+
+        <div class="plan">
+
+            <div class="plan-name">FREE</div>
+
+            <div class="price">₹0</div>
+
+            <div class="price-period">30 DAY JOURNEY</div>
+
+            <p class="plan-description">
+                A simple daily dose of inspiration
+                to get you started.
+            </p>
+
+            <ul class="features">
+                <li>30-day quote journey</li>
+                <li>1 daily quote</li>
+                <li>Save quotes</li>
+                <li>Share quotes</li>
+                <li>Free website themes</li>
+                <li>Streak rewards</li>
+            </ul>
+
+            <div class="plan-status" id="freeStatus">
+                FREE PLAN
+            </div>
+
+        </div>
+
+        <!-- MONTHLY PLAN -->
+
+        <div class="plan">
+
+            <div class="plan-name">PREMIUM MONTHLY</div>
+
+            <div class="price">₹99</div>
+
+            <div class="price-period">PER MONTH</div>
+
+            <p class="plan-description">
+                Full Premium access with a monthly plan.
+            </p>
+
+            <ul class="features">
+                <li>Everything in Free</li>
+                <li>Unlimited quote access</li>
+                <li>Randomize Quote</li>
+                <li>Multiple quotes per day</li>
+                <li>Premium collections</li>
+                <li>Exclusive premium themes</li>
+                <li>Custom image themes</li>
+                <li>Premium rewards</li>
+            </ul>
+
+            <div class="plan-status">
+                PREMIUM MONTHLY
+            </div>
+
+        </div>
+
+        <!-- YEARLY PLAN -->
+
+        <div class="plan yearly">
+
+            <div class="best-value">
+                BEST VALUE
+            </div>
+
+            <div class="plan-name">PREMIUM YEARLY</div>
+
+            <div class="price">₹899</div>
+
+            <div class="price-period">PER YEAR</div>
+
+            <div class="saving">
+                SAVE ₹289 A YEAR
+            </div>
+
+            <p class="plan-description">
+                Full Premium access for an entire year.
+            </p>
+
+            <ul class="features">
+                <li>Everything in Free</li>
+                <li>Unlimited quote access</li>
+                <li>Randomize Quote</li>
+                <li>Multiple quotes per day</li>
+                <li>Premium collections</li>
+                <li>Exclusive premium themes</li>
+                <li>Custom image themes</li>
+                <li>Premium rewards</li>
+            </ul>
+
+            <div class="plan-status">
+                PREMIUM YEARLY
+            </div>
+
+        </div>
+
+    </section>
+
+    <p class="payment-notice" id="paymentNotice">
+        Premium payments are not available yet.
+        These plans are currently for display only.
+        No payment will be taken and no membership
+        will be activated through this page.
+    </p>
+
+    <button class="back-button"
+            id="backButton"
+            type="button">
+        ← BACK TO QUOTES
+    </button>
+
+</main>
+
+<script>
+(function () {
+    "use strict";
+
+    const currentMembership =
+        document.getElementById("currentMembership");
+
+    const freeStatus =
+        document.getElementById("freeStatus");
+
+    function isPremium() {
+        return localStorage.getItem("isPremium") === "true";
+    }
+
+    function updateMembership() {
+        if (isPremium()) {
+            currentMembership.textContent =
+                "👑 CURRENT PLAN: PREMIUM";
+
+            freeStatus.textContent =
+                "FREE PLAN";
+
+        } else {
+            currentMembership.textContent =
+                "CURRENT PLAN: FREE";
+
+            freeStatus.textContent =
+                "CURRENT FREE PLAN";
+        }
+    }
+
+    document.getElementById("backButton")
+        .addEventListener("click", function () {
+            window.location.href = "quotes.html";
+        });
+
+    updateMembership();
+
+})();
+</script>
+
+</body>
+</html>
+

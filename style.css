@@ -1,0 +1,1387 @@
+
+/* =========================================
+   30 DAYS OF QUOTES
+   DARK GLASSMORPHISM DESIGN SYSTEM
+========================================= */
+
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        radial-gradient(circle at 20% 10%, #303030, transparent 35%),
+        radial-gradient(circle at 80% 90%, #222, transparent 35%),
+        #080808;
+
+    color: #f5f2ea;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid rgba(199,166,255,0.8);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   HOME PAGE
+========================================= */
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+h1 {
+    font-size: 13px;
+    letter-spacing: 7px;
+    font-weight: 500;
+    opacity: 0.5;
+    margin-bottom: 35px;
+}
+
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0 auto 18px;
+    max-width: 800px;
+    letter-spacing: -1px;
+}
+
+.container > p {
+    opacity: 0.45;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   MAIN BUTTONS
+========================================= */
+
+.start-button {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    max-width: 500px;
+
+    margin: 12px auto;
+    padding: 17px 38px;
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50px;
+
+    background: #f5f2ea;
+    color: #111;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.start-button::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.8),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: 0.6s;
+}
+
+.start-button:hover::before {
+    left: 130%;
+}
+
+.start-button:hover {
+    transform: translateY(-4px) scale(1.02);
+
+    box-shadow:
+        0 15px 40px rgba(255,255,255,0.15),
+        0 5px 15px rgba(0,0,0,0.4);
+
+    background: #ffffff;
+}
+
+.start-button:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+
+/* =========================================
+   DAILY QUOTE
+========================================= */
+
+.day-label {
+    font-size: 16px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    opacity: 0.65;
+}
+
+.quote-box {
+    position: relative;
+
+    padding: 75px 70px 65px;
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.09),
+            rgba(255,255,255,0.025)
+        );
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.5),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    overflow: hidden;
+    animation: appear 0.8s ease;
+}
+
+.quote-mark {
+    position: absolute;
+    top: 10px;
+    left: 35px;
+
+    font-family: Georgia, serif;
+    font-size: 120px;
+    line-height: 1;
+
+    opacity: 0.08;
+}
+
+#quote {
+    position: relative;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(34px, 5vw, 62px);
+
+    line-height: 1.2;
+    font-weight: 400;
+
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.quote-line {
+    width: 60px;
+    height: 2px;
+
+    background: rgba(255,255,255,0.5);
+
+    margin: 35px auto 18px;
+    border-radius: 10px;
+
+    animation: lineAppear 1s ease;
+}
+
+#author {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.45;
+}
+
+#daysLeft {
+    margin-top: 30px;
+    font-size: 12px;
+    letter-spacing: 4px;
+    opacity: 0.45;
+}
+
+
+/* =========================================
+   LARGE QUOTE CARD
+========================================= */
+
+.quote-card {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 40px auto 25px;
+    padding: 55px 45px;
+
+    background: rgba(255,255,255,0.06);
+
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.35);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 280px;
+}
+
+.quote-text {
+    margin: 0;
+
+    font-size: 42px;
+    line-height: 1.35;
+    font-weight: 500;
+
+    text-align: center;
+    letter-spacing: -0.5px;
+
+    color: #f5eee4;
+}
+
+
+/* =========================================
+   QUOTE ACTIONS
+========================================= */
+
+.quote-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.quote-actions button {
+    background: rgba(255,255,255,0.06);
+    color: white;
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    padding: 11px 20px;
+    border-radius: 50px;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.quote-actions button:hover {
+    background: rgba(255,255,255,0.13);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   QUOTE CONTROLS
+========================================= */
+
+.quote-controls {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+
+    display: flex;
+    gap: 8px;
+
+    z-index: 1000;
+}
+
+.quote-control-button {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(20,20,25,0.7);
+
+    color: white;
+    cursor: pointer;
+
+    font-size: 16px;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.quote-control-button:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   30 DAY JOURNEY
+========================================= */
+
+.journey-section {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 55px auto 0;
+    padding: 30px;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.065),
+            rgba(255,255,255,0.02)
+        );
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.35);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    text-align: left;
+}
+
+.journey-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.journey-title {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 3px;
+    opacity: 0.55;
+}
+
+.journey-subtitle {
+    margin: 6px 0 0;
+    font-size: 13px;
+    opacity: 0.35;
+    letter-spacing: 1px;
+}
+
+.journey-header h2 {
+    margin: 0;
+}
+
+#progressText {
+    font-size: 13px;
+    letter-spacing: 2px;
+    opacity: 0.6;
+}
+
+#minimizeJourney {
+    padding: 8px 14px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 5px;
+
+    background: rgba(255,255,255,0.08);
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    margin-bottom: 25px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+
+    background: #f5f2ea;
+
+    border-radius: 20px;
+    transition: width 0.8s ease;
+}
+
+
+/* =========================================
+   JOURNEY CALENDAR
+========================================= */
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.calendar-day {
+    min-height: 65px;
+
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.08);
+
+    background: rgba(255,255,255,0.035);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border 0.25s ease;
+}
+
+.calendar-number {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.calendar-status {
+    font-size: 9px;
+    letter-spacing: 1px;
+    opacity: 0.4;
+}
+
+.calendar-day.completed {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.13);
+}
+
+.calendar-day.completed .calendar-status {
+    opacity: 0.7;
+}
+
+.calendar-day.current {
+    background: rgba(245,242,234,0.14);
+    border-color: rgba(245,242,234,0.5);
+
+    box-shadow:
+        0 0 25px rgba(255,255,255,0.08);
+
+    transform: translateY(-2px);
+}
+
+.calendar-day.current .calendar-status {
+    opacity: 0.8;
+}
+
+.calendar-day.locked {
+    opacity: 0.35;
+}
+
+.calendar-day.completed:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.12);
+}
+
+
+/* =========================================
+   MEMBERSHIP BUTTON
+========================================= */
+
+.membership-button {
+    margin-top: 30px;
+    padding: 15px 32px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: #f5f2ea;
+    color: #111;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.membership-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 30px rgba(255,255,255,0.12);
+}
+
+
+/* =========================================
+   REWARDS
+========================================= */
+
+.rewards-section {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 45px auto 0;
+    padding: 30px;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.065),
+            rgba(255,255,255,0.02)
+        );
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.35);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    text-align: left;
+}
+
+.rewards-header {
+    margin-bottom: 25px;
+}
+
+.rewards-title {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 3px;
+    opacity: 0.55;
+}
+
+.rewards-subtitle {
+    margin: 7px 0 0;
+    font-size: 13px;
+    opacity: 0.35;
+    letter-spacing: 1px;
+}
+
+.rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.reward-card {
+    min-height: 190px;
+    padding: 20px 12px;
+
+    border-radius: 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.reward-unlocked {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.18);
+}
+
+.reward-unlocked:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.11);
+}
+
+.reward-locked {
+    opacity: 0.35;
+    background: rgba(255,255,255,0.025);
+}
+
+.reward-icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.reward-name {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.reward-requirement {
+    margin-top: 7px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    opacity: 0.45;
+}
+
+.reward-value {
+    margin-top: 14px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+}
+
+.coupon-code {
+    margin-top: 12px;
+    padding: 7px 10px;
+
+    border-radius: 8px;
+    border: 1px dashed rgba(255,255,255,0.25);
+
+    font-size: 9px;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+
+/* =========================================
+   THEME SYSTEM
+========================================= */
+
+.theme-panel {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 45px auto 0;
+    padding: 25px;
+
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    text-align: left;
+}
+
+.theme-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    opacity: 0.5;
+    margin-bottom: 18px;
+}
+
+.theme-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.theme-button,
+.custom-theme-button {
+    padding: 11px 15px;
+
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+
+    background: rgba(255,255,255,0.04);
+    color: inherit;
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.theme-button:hover,
+.custom-theme-button:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+}
+
+.theme-button.active {
+    background: rgba(255,255,255,0.14);
+    border-color: rgba(255,255,255,0.3);
+}
+
+
+/* =========================================
+   BUILT-IN THEMES
+========================================= */
+
+body.theme-midnight {
+    background:
+        radial-gradient(circle at top, #20202a, #08080b 65%);
+}
+
+body.theme-warm {
+    background:
+        radial-gradient(circle at top, #514338, #17120f 65%);
+}
+
+body.theme-forest {
+    background:
+        radial-gradient(circle at top, #193c32, #07120f 65%);
+}
+
+body.theme-aurora {
+    background:
+        radial-gradient(
+            circle at top left,
+            #26356b,
+            #17112e 45%,
+            #07070d 80%
+        );
+}
+
+body.theme-sunset {
+    background:
+        radial-gradient(
+            circle at top,
+            #63382c,
+            #21100d 60%,
+            #080607 90%
+        );
+}
+
+body.theme-minimal {
+    background: #111111;
+}
+
+
+/* CUSTOM IMAGE THEME */
+
+body.theme-custom {
+    background: #080808;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+/* =========================================
+   MOMENT QUOTE
+========================================= */
+
+.moment-quote-button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+#momentLabel {
+    text-align: center;
+    opacity: 0.55;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   PROFILE
+========================================= */
+
+.profile-container,
+.settings-container {
+    max-width: 850px;
+}
+
+.profile-subtitle {
+    text-align: center;
+    opacity: 0.55;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: -10px;
+    margin-bottom: 35px;
+}
+
+.profile-card {
+    text-align: center;
+    padding: 35px 25px;
+    margin-bottom: 25px;
+
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 15px 50px rgba(0,0,0,0.25);
+}
+
+.profile-icon {
+    width: 80px;
+    height: 80px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    font-size: 35px;
+
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.profile-card h2 {
+    margin: 5px 0 8px;
+    letter-spacing: 2px;
+}
+
+#membershipStatus {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity: 0.65;
+}
+
+
+/* =========================================
+   PROFILE STATS
+========================================= */
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.profile-stat {
+    padding: 22px 10px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.profile-stat:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.06);
+}
+
+.stat-icon {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.profile-stat strong {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.profile-stat small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    opacity: 0.5;
+}
+
+
+/* =========================================
+   PROFILE SECTIONS
+========================================= */
+
+.profile-section {
+    margin-bottom: 20px;
+    padding: 25px;
+
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+}
+
+.profile-section h2 {
+    margin-top: 0;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.profile-section p {
+    opacity: 0.6;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.profile-action-button {
+    width: 100%;
+
+    padding: 14px 20px;
+    margin-top: 10px;
+
+    cursor: pointer;
+
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+
+    background: rgba(255,255,255,0.05);
+    color: inherit;
+
+    letter-spacing: 1.5px;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.profile-action-button:hover {
+    background: rgba(255,255,255,0.09);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   SETTINGS
+========================================= */
+
+.settings-container {
+    position: relative;
+    z-index: 10;
+}
+
+.settings-section {
+    position: relative;
+    z-index: 20;
+
+    margin-bottom: 22px;
+    padding: 25px;
+
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+}
+
+.settings-section h2 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.settings-button {
+    width: 100%;
+
+    padding: 15px 18px;
+    margin-top: 10px;
+
+    text-align: left;
+    cursor: pointer;
+
+    color: inherit;
+
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+
+    letter-spacing: 1px;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.settings-button:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.18);
+    transform: translateX(3px);
+}
+
+.premium-label {
+    float: right;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    opacity: 0.5;
+    padding-top: 2px;
+}
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-top: 15px;
+    padding: 15px 5px;
+}
+
+.setting-row strong {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.setting-row p,
+.setting-row small {
+    display: block;
+    margin-top: 5px;
+    margin-bottom: 0;
+    font-size: 11px;
+    opacity: 0.5;
+}
+
+.toggle-button {
+    min-width: 65px;
+
+    padding: 9px 14px;
+
+    cursor: pointer;
+
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+
+    background: rgba(255,255,255,0.05);
+    color: inherit;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.toggle-button.toggle-on {
+    background: rgba(255,255,255,0.12);
+}
+
+.danger-zone {
+    border-color: rgba(255,80,80,0.25);
+    background: rgba(255,60,60,0.025);
+}
+
+.danger-zone h2 {
+    opacity: 0.8;
+}
+
+.danger-zone p {
+    font-size: 12px;
+    opacity: 0.5;
+}
+
+.reset-button {
+    width: 100%;
+
+    padding: 14px 20px;
+    margin-top: 8px;
+
+    cursor: pointer;
+
+    border-radius: 10px;
+    border: 1px solid rgba(255,80,80,0.25);
+
+    background: rgba(255,60,60,0.07);
+    color: inherit;
+
+    letter-spacing: 1.5px;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.reset-button:hover {
+    background: rgba(255,60,60,0.14);
+    transform: translateY(-2px);
+}
+
+.settings-button,
+.toggle-button,
+.reset-button,
+.profile-action-button {
+    position: relative;
+    z-index: 30;
+    pointer-events: auto;
+}
+
+
+/* =========================================
+   EXPLORE PAGE
+========================================= */
+
+.explore-container {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+    padding: 38px 0 70px;
+}
+
+.explore-header {
+    text-align: center;
+}
+
+.explore-quote-card {
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.explore-quote-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(199,166,255,0.35);
+}
+
+.explore-action:focus-visible,
+.category-button:focus-visible,
+.explore-nav a:focus-visible {
+    outline: 2px solid var(--explore-accent, #c7a6ff);
+    outline-offset: 3px;
+}
+
+.load-more-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.load-more-button {
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.load-more-button:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+
+/* =========================================
+   GENERAL ANIMATIONS
+========================================= */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lineAppear {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 60px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 800px) {
+
+    .rewards-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .profile-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 35px 10px;
+    }
+
+    .quote-box {
+        padding: 65px 25px 50px;
+        border-radius: 24px;
+    }
+
+    #quote {
+        font-size: 32px;
+    }
+
+    .quote-mark {
+        left: 20px;
+        font-size: 90px;
+    }
+
+    .quote-card {
+        padding: 35px 25px;
+        min-height: 220px;
+        margin-top: 30px;
+    }
+
+    .quote-text {
+        font-size: 29px;
+        line-height: 1.3;
+    }
+
+    .quote-actions {
+        gap: 8px;
+    }
+
+    .start-button {
+        width: 95%;
+        max-width: 430px;
+    }
+
+    .journey-section {
+        padding: 20px;
+        margin-top: 40px;
+    }
+
+    .journey-header {
+        flex-wrap: wrap;
+    }
+
+    .calendar {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 7px;
+    }
+
+    .calendar-day {
+        min-height: 55px;
+        border-radius: 12px;
+    }
+
+    .calendar-number {
+        font-size: 13px;
+    }
+
+    .calendar-status {
+        font-size: 7px;
+    }
+
+    .rewards-section {
+        padding: 20px;
+    }
+
+    .rewards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .reward-card {
+        min-height: 170px;
+    }
+
+    .theme-panel {
+        padding: 20px;
+    }
+
+    .theme-button,
+    .custom-theme-button {
+        flex: 1;
+        text-align: center;
+    }
+
+    .profile-section,
+    .settings-section {
+        padding: 20px;
+    }
+
+    .profile-card {
+        padding: 28px 18px;
+    }
+
+    .setting-row {
+        gap: 12px;
+    }
+
+    .explore-container {
+        padding: 20px 0 50px;
+    }
+
+    .quote-controls {
+        top: 12px;
+        right: 12px;
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+

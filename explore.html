@@ -1,0 +1,764 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101019">
+
+    <title>Explore Quotes | 30 Days of Quotes</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --explore-bg: #101019;
+            --explore-card: rgba(255,255,255,.055);
+            --explore-border: rgba(255,255,255,.12);
+            --explore-text: #f4f1ff;
+            --explore-muted: #aaa8bc;
+            --explore-accent: #c7a6ff;
+        }
+
+        body {
+            background: var(--explore-bg);
+            color: var(--explore-text);
+            min-height: 100vh;
+            display: block;
+        }
+
+        .explore-container {
+            width: min(1100px, 92%);
+            margin: auto;
+            padding: 38px 0 70px;
+        }
+
+        .explore-header {
+            text-align: center;
+            margin: 25px 0 35px;
+        }
+
+        .explore-header h1 {
+            font-size: clamp(2.1rem, 6vw, 4rem);
+            margin-bottom: 12px;
+        }
+
+        .explore-header p {
+            color: var(--explore-muted);
+            line-height: 1.7;
+        }
+
+        .explore-search {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 17px 20px;
+            border: 1px solid var(--explore-border);
+            border-radius: 14px;
+            background: var(--explore-card);
+            color: var(--explore-text);
+            font: inherit;
+            outline: none;
+            margin: 15px 0 22px;
+        }
+
+        .explore-search:focus {
+            border-color: var(--explore-accent);
+            box-shadow: 0 0 0 3px rgba(199,166,255,.12);
+        }
+
+        .explore-search::placeholder {
+            color: var(--explore-muted);
+        }
+
+        .category-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .category-button,
+        .explore-action,
+        .explore-nav a {
+            border: 1px solid var(--explore-border);
+            border-radius: 999px;
+            background: var(--explore-card);
+            color: var(--explore-text);
+            padding: 10px 15px;
+            cursor: pointer;
+            font: inherit;
+            text-decoration: none;
+            transition: background .2s, border-color .2s;
+        }
+
+        .category-button:hover,
+        .explore-action:hover,
+        .explore-nav a:hover {
+            border-color: var(--explore-accent);
+        }
+
+        .category-button.active {
+            background: var(--explore-accent);
+            color: #21152f;
+            border-color: var(--explore-accent);
+            font-weight: bold;
+        }
+
+        .explore-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        #resultCount {
+            color: var(--explore-muted);
+            font-size: .95rem;
+        }
+
+        #quoteGrid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .explore-quote-card {
+            border: 1px solid var(--explore-border);
+            background: var(--explore-card);
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            min-width: 0;
+        }
+
+        .explore-quote-text {
+            font-size: 1.08rem;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+            flex: 1;
+        }
+
+        .quote-category-label {
+            color: var(--explore-accent);
+            font-size: .77rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .quote-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .explore-action {
+            font-size: .85rem;
+            padding: 8px 12px;
+        }
+
+        .explore-action.saved {
+            border-color: var(--explore-accent);
+            color: var(--explore-accent);
+        }
+
+        .load-more-container {
+            text-align: center;
+            margin-top: 28px;
+        }
+
+        .load-more-button {
+            border: 1px solid var(--explore-accent);
+            background: var(--explore-accent);
+            color: #21152f;
+            padding: 13px 25px;
+            border-radius: 999px;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--explore-muted);
+            padding: 55px 15px;
+            grid-column: 1 / -1;
+        }
+
+        .explore-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 38px;
+        }
+
+        @media(max-width:650px) {
+            #quoteGrid {
+                grid-template-columns: 1fr;
+            }
+
+            .explore-container {
+                padding-top: 20px;
+            }
+
+            .explore-quote-card {
+                padding: 18px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="explore-container">
+
+    <header class="explore-header">
+        <p>30 DAYS OF QUOTES</p>
+        <h1>Find Your Words.</h1>
+        <p>
+            Search for a little motivation, a fresh perspective,
+            or the words you need today.
+        </p>
+    </header>
+
+    <label for="searchInput">Search the quote library</label>
+
+    <input
+        id="searchInput"
+        class="explore-search"
+        type="search"
+        placeholder="Try confidence, friendship, courage..."
+        autocomplete="off"
+    >
+
+    <h2>Explore by category</h2>
+
+    <div id="categoryList" class="category-list"></div>
+
+    <div class="explore-toolbar">
+        <span id="resultCount" aria-live="polite">
+            Loading quotes...
+        </span>
+
+        <button id="shuffleButton" class="explore-action" type="button">
+            🔀 Shuffle
+        </button>
+    </div>
+
+    <section id="quoteGrid" aria-label="Quotes">
+        <p class="empty-state">Loading your quote library...</p>
+    </section>
+
+    <div class="load-more-container" id="loadMoreContainer" hidden>
+        <button class="load-more-button" id="loadMoreButton" type="button">
+            Load More Quotes
+        </button>
+    </div>
+
+    <nav class="explore-nav" aria-label="Main navigation">
+        <a href="index.html">← Home</a>
+        <a href="quotes.html">Daily Quote</a>
+        <a href="profile.html">Profile</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
+</main>
+
+<script src="quotes-data.js"></script>
+
+<script>
+(() => {
+
+    "use strict";
+
+    const searchInput = document.getElementById("searchInput");
+    const categoryList = document.getElementById("categoryList");
+    const quoteGrid = document.getElementById("quoteGrid");
+    const resultCount = document.getElementById("resultCount");
+    const shuffleButton = document.getElementById("shuffleButton");
+    const loadMoreButton = document.getElementById("loadMoreButton");
+    const loadMoreContainer = document.getElementById("loadMoreContainer");
+
+    const categories = [
+        { name: "All", icon: "✨" },
+        { name: "Motivation", icon: "🔥" },
+        { name: "Confidence", icon: "💪" },
+        { name: "Friendship", icon: "🤝" },
+        { name: "Happiness", icon: "😊" },
+        { name: "Success", icon: "🏆" },
+        { name: "Creativity", icon: "🎨" },
+        { name: "Kindness", icon: "💚" },
+        { name: "Learning", icon: "📚" },
+        { name: "Resilience", icon: "🌱" },
+        { name: "Gratitude", icon: "🙏" }
+    ];
+
+    let activeCategory = "All";
+    let shuffledQuotes = [];
+    let visibleCount = 30;
+    const batchSize = 30;
+
+    // SAVED QUOTES
+
+    function getSavedQuotes() {
+        try {
+            const stored = JSON.parse(
+                localStorage.getItem("savedQuotes") || "[]"
+            );
+
+            return Array.isArray(stored)
+                ? stored.filter(q => typeof q === "string")
+                : [];
+
+        } catch {
+            return [];
+        }
+    }
+
+    let saved = new Set(getSavedQuotes());
+
+    function saveQuotes() {
+        localStorage.setItem(
+            "savedQuotes",
+            JSON.stringify([...saved])
+        );
+    }
+
+    // LOAD QUOTES
+
+    function loadQuotes() {
+        try {
+            if (typeof quotes === "undefined" || !Array.isArray(quotes)) {
+                return [];
+            }
+
+            return [...new Set(
+                quotes.filter(q =>
+                    typeof q === "string" && q.trim()
+                )
+            )];
+
+        } catch {
+            return [];
+        }
+    }
+
+    const allQuotes = loadQuotes();
+
+    // CORRECT CATEGORY MATCHING
+
+    function categoryForQuote(quote) {
+
+        const categoryNames = {
+            motivation: "Motivation",
+            confidence: "Confidence",
+            friendship: "Friendship",
+            happiness: "Happiness",
+            success: "Success",
+            creativity: "Creativity",
+            kindness: "Kindness",
+            learning: "Learning",
+            resilience: "Resilience",
+            gratitude: "Gratitude"
+        };
+
+        // Check the actual topic collections first.
+
+        if (typeof topicQuotes !== "undefined" && topicQuotes) {
+
+            for (const [key, list] of Object.entries(topicQuotes)) {
+
+                if (Array.isArray(list) && list.includes(quote)) {
+
+                    return categoryNames[key.toLowerCase()] || "Motivation";
+                }
+            }
+        }
+
+        // Starter quotes without a topic collection
+        // are placed under Motivation.
+
+        return "Motivation";
+    }
+
+    // BUILD CATEGORY BUTTONS
+
+    function buildCategories() {
+
+        categoryList.replaceChildren();
+
+        for (const category of categories) {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "category-button";
+
+            button.textContent =
+                `${category.icon} ${category.name}`;
+
+            button.setAttribute(
+                "aria-pressed",
+                String(category.name === activeCategory)
+            );
+
+            if (category.name === activeCategory) {
+                button.classList.add("active");
+            }
+
+            button.addEventListener("click", () => {
+
+                activeCategory = category.name;
+                visibleCount = batchSize;
+
+                buildCategories();
+                renderQuotes();
+            });
+
+            categoryList.appendChild(button);
+        }
+    }
+
+    // FILTER QUOTES
+
+    function getFilteredQuotes() {
+
+        const term = searchInput.value.trim().toLowerCase();
+
+        let filtered = allQuotes.filter(quote => {
+
+            const category = categoryForQuote(quote);
+
+            const matchesSearch =
+                quote.toLowerCase().includes(term) ||
+                category.toLowerCase().includes(term);
+
+            const matchesCategory =
+                activeCategory === "All" ||
+                category === activeCategory;
+
+            return matchesSearch && matchesCategory;
+        });
+
+        if (shuffledQuotes.length) {
+
+            const order = new Map(
+                shuffledQuotes.map((quote, index) => [quote, index])
+            );
+
+            filtered.sort((a, b) =>
+                (order.get(a) ?? Number.MAX_SAFE_INTEGER) -
+                (order.get(b) ?? Number.MAX_SAFE_INTEGER)
+            );
+        }
+
+        return filtered;
+    }
+
+    // CREATE QUOTE CARD
+
+    function createQuoteCard(quote) {
+
+        const card = document.createElement("article");
+        card.className = "explore-quote-card";
+
+        const category = document.createElement("div");
+        category.className = "quote-category-label";
+        category.textContent = categoryForQuote(quote);
+
+        const text = document.createElement("p");
+        text.className = "explore-quote-text";
+        text.textContent = "“" + quote + "”";
+
+        const actions = document.createElement("div");
+        actions.className = "quote-card-actions";
+
+        // SAVE BUTTON
+
+        const saveButton = document.createElement("button");
+
+        saveButton.type = "button";
+        saveButton.className = "explore-action";
+
+        function updateSaveButton() {
+
+            const isSaved = saved.has(quote);
+
+            saveButton.textContent =
+                isSaved ? "♥ Saved" : "♡ Save";
+
+            saveButton.classList.toggle("saved", isSaved);
+
+            saveButton.setAttribute(
+                "aria-pressed",
+                String(isSaved)
+            );
+        }
+
+        updateSaveButton();
+
+        saveButton.addEventListener("click", () => {
+
+            saved = new Set(getSavedQuotes());
+
+            if (saved.has(quote)) {
+                saved.delete(quote);
+            } else {
+                saved.add(quote);
+            }
+
+            try {
+                saveQuotes();
+                updateSaveButton();
+            } catch {
+                alert("Could not save this quote in your browser.");
+            }
+        });
+
+        // COPY BUTTON
+
+        const copyButton = document.createElement("button");
+
+        copyButton.type = "button";
+        copyButton.className = "explore-action";
+        copyButton.textContent = "📋 Copy";
+
+        copyButton.addEventListener("click", async () => {
+
+            try {
+                await navigator.clipboard.writeText(quote);
+
+                copyButton.textContent = "✓ Copied";
+
+                setTimeout(() => {
+                    copyButton.textContent = "📋 Copy";
+                }, 1300);
+
+            } catch {
+                window.prompt("Copy your quote:", quote);
+            }
+        });
+
+        // SHARE BUTTON
+
+        const shareButton = document.createElement("button");
+
+        shareButton.type = "button";
+        shareButton.className = "explore-action";
+        shareButton.textContent = "↗ Share";
+
+        shareButton.addEventListener("click", async () => {
+
+            const shareText =
+                `“${quote}”\n— 30 Days of Quotes`;
+
+            try {
+
+                if (navigator.share) {
+
+                    await navigator.share({
+                        title: "30 Days of Quotes",
+                        text: shareText
+                    });
+
+                } else {
+
+                    await navigator.clipboard.writeText(shareText);
+
+                    alert("Quote copied. You can now share it.");
+                }
+
+            } catch (error) {
+
+                if (error.name !== "AbortError") {
+                    window.prompt("Copy to share:", shareText);
+                }
+            }
+        });
+
+        actions.append(saveButton, copyButton, shareButton);
+
+        card.append(category, text, actions);
+
+        return card;
+    }
+
+    // RENDER QUOTES
+
+    function renderQuotes() {
+
+        saved = new Set(getSavedQuotes());
+
+        const filtered = getFilteredQuotes();
+
+        quoteGrid.replaceChildren();
+
+        resultCount.textContent =
+            `${filtered.length.toLocaleString()} quote` +
+            (filtered.length === 1 ? "" : "s");
+
+        if (!filtered.length) {
+
+            const empty = document.createElement("p");
+
+            empty.className = "empty-state";
+
+            empty.textContent =
+                "No quotes found. Try another search or category.";
+
+            quoteGrid.appendChild(empty);
+
+            loadMoreContainer.hidden = true;
+
+            return;
+        }
+
+        const visibleQuotes =
+            filtered.slice(0, visibleCount);
+
+        const fragment =
+            document.createDocumentFragment();
+
+        for (const quote of visibleQuotes) {
+            fragment.appendChild(createQuoteCard(quote));
+        }
+
+        quoteGrid.appendChild(fragment);
+
+        loadMoreContainer.hidden =
+            visibleCount >= filtered.length;
+    }
+
+    // SEARCH
+
+    searchInput.addEventListener("input", () => {
+
+        visibleCount = batchSize;
+
+        renderQuotes();
+    });
+
+    // SHUFFLE
+
+    shuffleButton.addEventListener("click", () => {
+
+        shuffledQuotes = [...allQuotes];
+
+        for (let i = shuffledQuotes.length - 1; i > 0; i--) {
+
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [shuffledQuotes[i], shuffledQuotes[j]] =
+                [shuffledQuotes[j], shuffledQuotes[i]];
+        }
+
+        visibleCount = batchSize;
+
+        renderQuotes();
+    });
+
+    // LOAD MORE
+
+    loadMoreButton.addEventListener("click", () => {
+
+        visibleCount += batchSize;
+
+        renderQuotes();
+    });
+
+    // THEME SYNC
+
+    function syncTheme() {
+
+        const theme =
+            localStorage.getItem("theme") || "midnight";
+
+        const customImage =
+            localStorage.getItem("customThemeImage");
+
+        const premium =
+            localStorage.getItem("isPremium") === "true";
+
+        const themes = [
+            "midnight",
+            "warm",
+            "forest",
+            "aurora",
+            "sunset",
+            "minimal",
+            "custom"
+        ];
+
+        document.body.classList.remove(
+            ...themes.map(name => "theme-" + name)
+        );
+
+        if (
+            themes.includes(theme) &&
+            !(theme === "custom" && (!premium || !customImage))
+        ) {
+
+            document.body.classList.add("theme-" + theme);
+
+            if (theme === "custom") {
+                document.body.style.backgroundImage =
+                    "url(" + JSON.stringify(customImage) + ")";
+            } else {
+                document.body.style.backgroundImage = "";
+            }
+
+        } else {
+
+            document.body.style.backgroundImage = "";
+            document.body.classList.add("theme-midnight");
+        }
+    }
+
+    window.addEventListener("storage", syncTheme);
+
+    syncTheme();
+
+    // INITIALIZE
+
+    if (!allQuotes.length) {
+
+        resultCount.textContent =
+            "Quote library could not load";
+
+        quoteGrid.replaceChildren();
+
+        const error = document.createElement("p");
+
+        error.className = "empty-state";
+
+        error.textContent =
+            "Check that quotes-data.js is saved beside explore.html.";
+
+        quoteGrid.appendChild(error);
+
+    } else {
+
+        buildCategories();
+        renderQuotes();
+    }
+
+})();
+</script>
+
+</body>
+</html>

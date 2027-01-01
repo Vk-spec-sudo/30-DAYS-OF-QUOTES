@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>30 Days of Quotes</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>30 DAYS OF QUOTES</h1>
+
+        <h2>YOUR DAILY MOMENT OF INSPIRATION</h2>
+
+        <p>
+            Discover a meaningful quote every day.
+        </p>
+
+        <!-- EXPLORE QUOTES -->
+        <button
+            class="start-button"
+            id="exploreButton"
+            type="button">
+            ✨ EXPLORE QUOTES
+        </button>
+
+        <!-- START JOURNEY -->
+        <button
+            class="start-button"
+            id="journeyButton"
+            type="button">
+            📅 START 30-DAY JOURNEY
+        </button>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script>
+
+        // EXPLORE QUOTES
+        document.getElementById("exploreButton")
+            .addEventListener("click", function() {
+                window.location.href = "explore.html";
+            });
+
+
+        // START JOURNEY
+        document.getElementById("journeyButton")
+            .addEventListener("click", function() {
+
+                const existingStart =
+                    localStorage.getItem("startDate");
+
+                // Don't restart an existing journey
+                if (!existingStart) {
+
+                    localStorage.setItem(
+                        "startDate",
+                        new Date().toISOString()
+                    );
+
+                    localStorage.setItem(
+                        "journeyActive",
+                        "true"
+                    );
+
+                }
+
+                window.location.href = "quotes.html";
+
+            });
+
+    </script>
+
+</body>
+</html>
+

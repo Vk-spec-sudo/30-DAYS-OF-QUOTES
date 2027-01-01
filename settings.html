@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | 30 Days of Quotes</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            display: block;
+            min-height: 100vh;
+        }
+
+        .settings-container {
+            max-width: 850px;
+            width: 92%;
+            margin: 0 auto;
+            padding: 35px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .settings-section {
+            position: relative;
+            margin: 25px 0;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 18px;
+            background: rgba(255,255,255,.045);
+        }
+
+        .settings-section h2 {
+            margin-top: 0;
+        }
+
+        .settings-button,
+        .toggle-button,
+        .reset-button,
+        .profile-action-button {
+            display: inline-block;
+            position: relative;
+            z-index: 2;
+            margin: 6px 5px 6px 0;
+            padding: 12px 18px;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 10px;
+            background: rgba(255,255,255,.08);
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .settings-button:hover,
+        .toggle-button:hover,
+        .profile-action-button:hover {
+            background: rgba(255,255,255,.16);
+            transform: translateY(-2px);
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .setting-row p {
+            opacity: .65;
+            margin-bottom: 5px;
+        }
+
+        .premium-label {
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .danger-zone {
+            border-color: rgba(255,90,90,.4);
+        }
+
+        .reset-button {
+            background: rgba(180,35,35,.2);
+        }
+
+        .reset-button:hover {
+            background: rgba(180,35,35,.35);
+        }
+
+        .settings-message {
+            min-height: 22px;
+            opacity: .8;
+            font-size: 14px;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 600px) {
+            .settings-section {
+                padding: 18px;
+            }
+
+            .settings-button,
+            .toggle-button,
+            .reset-button,
+            .profile-action-button {
+                font-size: 13px;
+                padding: 10px 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container settings-container">
+
+    <h1>SETTINGS</h1>
+
+    <p class="profile-subtitle">
+        CUSTOMIZE YOUR 30 DAYS OF QUOTES EXPERIENCE
+    </p>
+
+    <!-- ACCOUNT -->
+
+    <div class="settings-section">
+        <h2>👤 ACCOUNT</h2>
+
+        <button class="settings-button"
+                data-action="profile" type="button">
+            VIEW PROFILE
+        </button>
+
+        <button class="settings-button"
+                data-action="membership" type="button">
+            👑 MEMBERSHIP
+        </button>
+    </div>
+
+    <!-- APPEARANCE -->
+
+    <div class="settings-section">
+        <h2>🎨 APPEARANCE</h2>
+
+        <div class="setting-row">
+            <div>
+                <strong>Website Theme</strong>
+                <p>Choose a look for your website.</p>
+            </div>
+
+            <button class="settings-button"
+                    data-action="theme" type="button">
+                CHANGE THEME
+            </button>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Custom Image Theme</strong>
+                <p>Use your own picture as the background.</p>
+            </div>
+
+            <span class="premium-label">👑 PREMIUM</span>
+        </div>
+
+        <input type="file"
+               id="imageInput"
+               accept="image/*"
+               hidden>
+
+        <button class="settings-button"
+                data-action="choose-image" type="button">
+            🖼️ CHOOSE IMAGE
+        </button>
+
+        <button class="settings-button"
+                data-action="remove-image" type="button">
+            REMOVE CUSTOM IMAGE
+        </button>
+
+        <div class="setting-row">
+            <div>
+                <strong>Animations</strong>
+                <p>Toggle website animations.</p>
+            </div>
+
+            <button class="toggle-button"
+                    data-action="animations"
+                    type="button"
+                    aria-pressed="true">
+                ON
+            </button>
+        </div>
+
+        <p id="appearanceMessage"
+           class="settings-message"
+           aria-live="polite"></p>
+    </div>
+
+    <!-- QUOTES -->
+
+    <div class="settings-section">
+        <h2>💬 QUOTES</h2>
+
+        <button class="settings-button"
+                data-action="saved" type="button">
+            💾 MANAGE SAVED QUOTES
+        </button>
+
+        <button class="settings-button"
+                data-action="moment" type="button">
+            ✨ MOMENT QUOTE
+        </button>
+    </div>
+
+    <!-- JOURNEY -->
+
+    <div class="settings-section">
+        <h2>📅 JOURNEY</h2>
+
+        <p>
+            Manage your personal 30-day quote journey.
+            Take one day at a time and keep discovering inspiration.
+        </p>
+
+        <button class="settings-button"
+                data-action="journey" type="button">
+            VIEW 30-DAY JOURNEY
+        </button>
+
+        <button class="settings-button"
+                data-action="new-journey" type="button">
+            🔄 START NEW JOURNEY
+        </button>
+    </div>
+
+    <!-- ABOUT -->
+
+    <div class="settings-section">
+        <h2>ℹ️ ABOUT</h2>
+
+        <p>
+            30 Days of Quotes helps you discover a daily quote,
+            save meaningful words, and follow a 30-day journey.
+        </p>
+    </div>
+
+    <!-- DANGER ZONE -->
+
+    <div class="settings-section danger-zone">
+        <h2>⚠️ DANGER ZONE</h2>
+
+        <p>
+            Reset local website data, including saved quotes,
+            themes and journey information.
+        </p>
+
+        <button class="reset-button"
+                data-action="reset" type="button">
+            RESET ALL DATA
+        </button>
+    </div>
+
+    <button class="profile-action-button"
+            data-action="back" type="button">
+        ← BACK TO PROFILE
+    </button>
+
+    <p id="settingsMessage"
+       class="settings-message"
+       aria-live="polite"></p>
+
+</div>
+
+<script>
+(function () {
+    "use strict";
+
+    const message = document.getElementById("settingsMessage");
+    const appearanceMessage = document.getElementById("appearanceMessage");
+    const imageInput = document.getElementById("imageInput");
+
+    function showMessage(text) {
+        message.textContent = text;
+    }
+
+    function showAppearanceMessage(text) {
+        appearanceMessage.textContent = text;
+    }
+
+    function isPremium() {
+        return localStorage.getItem("isPremium") === "true";
+    }
+
+    function goTo(page) {
+        window.location.href = page;
+    }
+
+    function getSavedQuotes() {
+        try {
+            const data = JSON.parse(
+                localStorage.getItem("savedQuotes") || "[]"
+            );
+
+            return Array.isArray(data) ? data : [];
+        } catch {
+            return [];
+        }
+    }
+
+    // ANIMATIONS
+
+    function updateAnimationButton() {
+        const button = document.querySelector(
+            '[data-action="animations"]'
+        );
+
+        const enabled =
+            localStorage.getItem("animationsEnabled") !== "false";
+
+        button.textContent = enabled ? "ON" : "OFF";
+        button.setAttribute("aria-pressed", String(enabled));
+    }
+
+    updateAnimationButton();
+
+    // SETTINGS ACTIONS
+
+    document.querySelectorAll("[data-action]").forEach(button => {
+        button.addEventListener("click", function () {
+            const action = button.dataset.action;
+
+            switch (action) {
+
+                case "profile":
+                    goTo("profile.html");
+                    break;
+
+                case "membership":
+                    goTo("membership.html");
+                    break;
+
+                case "theme":
+                    goTo("quotes.html");
+                    break;
+
+                // CUSTOM IMAGE
+
+                case "choose-image":
+                    if (!isPremium()) {
+                        alert(
+                            "Custom Image Themes are a Premium feature."
+                        );
+                        return;
+                    }
+
+                    imageInput.click();
+                    break;
+
+                case "remove-image":
+                    if (!localStorage.getItem("customThemeImage")) {
+                        showAppearanceMessage(
+                            "You don't have a saved custom image."
+                        );
+                        return;
+                    }
+
+                    if (confirm("Remove your custom image theme?")) {
+                        localStorage.removeItem("customThemeImage");
+
+                        if (localStorage.getItem("theme") === "custom") {
+                            localStorage.setItem("theme", "midnight");
+                        }
+
+                        showAppearanceMessage(
+                            "Custom image removed. Midnight theme selected."
+                        );
+                    }
+                    break;
+
+                // ANIMATIONS
+
+                case "animations": {
+                    const enabled =
+                        localStorage.getItem("animationsEnabled") !== "false";
+
+                    const newState = !enabled;
+
+                    localStorage.setItem(
+                        "animationsEnabled",
+                        String(newState)
+                    );
+
+                    updateAnimationButton();
+
+                    showAppearanceMessage(
+                        "Animations " +
+                        (newState ? "enabled." : "disabled.") +
+                        " Your preference has been saved."
+                    );
+                    break;
+                }
+
+                // SAVED QUOTES
+
+                case "saved": {
+                    const saved = getSavedQuotes();
+
+                    if (saved.length === 0) {
+                        alert("You have no saved quotes yet.");
+                    } else {
+                        alert(
+                            "YOUR SAVED QUOTES:\n\n" +
+                            saved.join("\n\n")
+                        );
+                    }
+                    break;
+                }
+
+                // MOMENT QUOTE
+
+                case "moment":
+                    goTo("quotes.html");
+                    break;
+
+                // VIEW JOURNEY
+
+                case "journey":
+                    goTo("quotes.html");
+                    break;
+
+                // NEW JOURNEY
+
+                case "new-journey":
+                    if (confirm(
+                        "Start a completely new 30-day journey? Your current journey progress will restart."
+                    )) {
+                        const newStartDate = new Date().toISOString();
+
+                        localStorage.setItem("startDate", newStartDate);
+                        localStorage.setItem("journeyActive", "true");
+
+                        // Reset the old progress tracker.
+                        localStorage.setItem(
+                            "journeyProgressStartDate",
+                            newStartDate
+                        );
+
+                        localStorage.setItem(
+                            "journeyCompletedDays",
+                            JSON.stringify([])
+                        );
+
+                        goTo("quotes.html");
+                    }
+                    break;
+
+                // RESET DATA
+
+                case "reset":
+                    if (confirm(
+                        "This will erase all local website data, including saved quotes, themes, journey progress and local membership settings. This cannot be undone. Continue?"
+                    )) {
+                        localStorage.clear();
+
+                        alert("Local website data has been reset.");
+
+                        goTo("index.html");
+                    }
+                    break;
+
+                case "back":
+                    goTo("profile.html");
+                    break;
+
+                default:
+                    showMessage("Unknown setting: " + action);
+            }
+        });
+    });
+
+    // CUSTOM IMAGE UPLOAD
+
+    imageInput.addEventListener("change", function () {
+        const file = imageInput.files && imageInput.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please choose an image file.");
+            imageInput.value = "";
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+            alert("Please choose an image smaller than 2 MB.");
+            imageInput.value = "";
+            return;
+        }
+
+        if (!isPremium()) {
+            alert("Custom Image Themes are a Premium feature.");
+            imageInput.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+            try {
+                localStorage.setItem(
+                    "customThemeImage",
+                    event.target.result
+                );
+
+                localStorage.setItem("theme", "custom");
+
+                showAppearanceMessage(
+                    "Custom image saved! Open the Quotes page to see it."
+                );
+            } catch (error) {
+                alert(
+                    "The image could not be saved. Try a smaller image."
+                );
+            }
+
+            imageInput.value = "";
+        };
+
+        reader.onerror = function () {
+            alert("There was a problem reading your image.");
+            imageInput.value = "";
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    showMessage("Settings loaded successfully.");
+
+})();
+</script>
+
+</body>
+</html>
